@@ -297,7 +297,7 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
   const ANSWERABILITY = {
     '髪色': 1.0, '勝負服カラー': 1.0, '髪型': 0.98, 'メンコ': 1.0, '帽子': 1.0, '眼鏡': 1.0, '褐色肌': 1.0,
     '身長': 0.88, 'スリーサイズ': 0.85, '学年': 0.95, '所属寮': 0.9, '初期レアリティ': 0.9,
-    '適性': 0.92, '目標レース': 0.85, 'サポートカード': 0.88, 'シナリオリンク': 0.85, '成長率': 0.85,
+    '適性': 0.92, '目標レース': 0.97, 'サポートカード': 0.88, 'シナリオリンク': 0.97, '成長率': 0.97,
     'モデル性別': 0.97, 'モデル生年': 0.9, 'モデル生死': 0.9, 'モデル毛色': 0.92,
     'モデル出身': 0.95, 'モデルG1勝利数': 0.9, 'モデル主要勝利': 0.92,
   };
@@ -305,6 +305,7 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
   // 次の質問を選ぶ。opts: {mode:'gachi'|'entame', history:bool, poolIds?:[], recovery?:bool, askedGenreSet?:Set, rng}
   function pickQuestion(chars, questions, state, opts) {
     const asked = new Set(state.answers.map(a => a.qid));
+    const askedGenres = new Set(state.answers.map(a => questions[a.qid].genre));
     const lastGenre = state.answers.length ? questions[state.answers[state.answers.length - 1].qid].genre : null;
     const pool = opts.poolIds || state.ids;
     if (pool.length <= 1) return null;
@@ -339,6 +340,8 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
         let coef = ANSWERABILITY[q.genre] ?? 0.85;
         if (opts.history && q.history) coef = Math.max(coef, 0.97);
         gain *= coef;
+        // 未出ジャンルボーナス：色んなジャンルを聞きつつ特定する
+        if (!askedGenres.has(q.genre)) gain *= 1.10;
       }
       if (opts.recovery && opts.askedGenreSet) {
         gain *= opts.askedGenreSet.has(q.genre) ? 0.55 : 1.2;
@@ -443,7 +446,7 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
 <script>// ウマ娘あて UI
 (function () {
   'use strict';
-  const VERSION = 'v4'; // バージョン表示はここで管理（更新時に上げる）
+  const VERSION = 'v5'; // バージョン表示はここで管理（更新時に上げる）
   const chars = window.UMA_DATA;
   const L = window.UmaLogic;
   const questions = L.buildQuestions(chars);
