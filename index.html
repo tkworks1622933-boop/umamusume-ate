@@ -25,7 +25,6 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
 .gname{font-size:34px;font-weight:800;margin:0 0 8px}
 .hit{color:var(--green);font-size:20px;font-weight:700}
 .miss{color:var(--orange);font-size:20px;font-weight:700}
-.sasami-label{text-align:center;color:var(--orange);font-weight:700;margin:0 0 10px}
 .answers{display:flex;gap:12px}
 .answers.sub{margin-top:10px}
 .ans{flex:1;padding:18px 8px;border-radius:999px;font-size:18px;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--text)}
@@ -693,7 +692,6 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
     const c = chars[game.guessId];
     app.innerHTML = `
       ${header(`${allAnswers().length}問`, '残り候補 1人')}
-      <p class="sasami-label">安心沢刺々美</p>
       <div class="card"><p class="qtext">「${esc(c.sasamiReview)}」なウマ娘ですか？</p></div>
       <div class="answers">
         <button class="ans yes" id="sasamiYes">はい</button>
