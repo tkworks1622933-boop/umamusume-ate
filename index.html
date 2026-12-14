@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ウマ娘あて</title>
+<title>うまネーター</title>
 <meta name="description" content="145人から、候補1人まで絞って当てる">
 <style>
 :root{--bg:#0a1f14;--card:#123322;--card2:#0e2a1c;--text:#e8f3ec;--dim:#9db8a8;--green:#2fbf71;--orange:#ff7a45;--line:#1e4630}
@@ -30,7 +30,7 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
 .answers.sub{margin-top:10px}
 .ans{flex:1;padding:18px 8px;border-radius:999px;font-size:18px;cursor:pointer;border:1px solid var(--line);background:var(--card2);color:var(--text)}
 .ans.yes{background:var(--green);color:#06210f;font-weight:800;border-color:var(--green)}
-.ans.no{border:2px solid var(--orange);color:var(--orange);font-weight:800;background:transparent}
+.ans.no{background:var(--orange);color:#2a1206;font-weight:800;border-color:var(--orange)}
 .ans.small{padding:12px 4px;font-size:14px;color:var(--dim)}
 .history{list-style:none;padding:0;margin:24px 0 0;color:var(--dim);font-size:14px}
 .history li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -648,7 +648,7 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
   function renderTitle() {
     app.innerHTML = `
       <div class="title-wrap">
-        <h1>ウマ娘あて</h1>
+        <h1>うまネーター</h1>
         <p class="lead">145人から、候補1人まで絞って当てる</p>
         <div class="seg" id="modeSeg">
           <button data-mode="entame" class="${settings.mode === 'entame' ? 'on' : ''}">エンタメ</button>
