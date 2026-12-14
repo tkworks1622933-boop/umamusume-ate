@@ -314,6 +314,9 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
       if (asked.has(q.id)) continue;
       if (q.genre === lastGenre) continue;
       if (q.history && !opts.history) continue;
+      // エンタメは序盤3問、数字（身長・スリーサイズ）を聞かない。復帰モードでは制限しない
+      if (opts.mode === 'entame' && !opts.recovery && state.answers.length < 3
+        && (q.genre === '身長' || q.genre === 'スリーサイズ')) continue;
       // 分岐ごとの残存候補と回答確率
       let pYes = 0, pNo = 0, pUnknown = 0;
       const yesW = [], noW = [];
@@ -440,7 +443,7 @@ h2{font-size:16px;color:var(--dim);margin:24px 0 8px}
 <script>// ウマ娘あて UI
 (function () {
   'use strict';
-  const VERSION = 'v3'; // バージョン表示はここで管理（更新時に上げる）
+  const VERSION = 'v4'; // バージョン表示はここで管理（更新時に上げる）
   const chars = window.UMA_DATA;
   const L = window.UmaLogic;
   const questions = L.buildQuestions(chars);
